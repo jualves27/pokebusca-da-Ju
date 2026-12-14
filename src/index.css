@@ -2,8 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+:root {
+  --poke-red: #e52521;
+  --poke-blue: #155eef;
+  --poke-yellow: #ffd43b;
+  --poke-green: #16a36a;
+  --poke-dark: #253653;
+  --poke-light: #f4f7fc;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--poke-light);
+  color: var(--poke-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--poke-yellow);
+  color: var(--poke-dark);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--poke-blue);
+  outline-offset: 3px;
+}
+
+input {
+  font-family: inherit;
+}
+
+@keyframes pokemonFlutuar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.pokemon-flutuando {
+  animation: pokemonFlutuar 3s ease-in-out infinite;
+}
+
+@keyframes revelarCarta {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.carta-entrada {
+  animation: revelarCarta 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
